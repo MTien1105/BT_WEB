@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý — Hỗ trợ khách hàng</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <a href="/agent" style="display:flex;align-items:center;gap:10px;">
+            <span class="brand-icon">CD</span>
+            <span>Hỗ trợ khách hàng</span>
+        </a>
+    </div>
+    <div class="topbar-actions">
+        <span style="font-size:13px;font-weight:600;color:var(--text);">
+            <span id="agentDisplayName" th:text="${agentName}">Nhân viên CSKH</span>
+        </span>
+        <span id="connBadge" class="conn-badge">
+            <span class="conn-dot"></span>
+            <span class="conn-text">Đang kết nối...</span>
+        </span>
+        <form method="post" action="/agent/logout" style="margin:0;">
+            <button class="btn btn-outline btn-sm" type="submit">Đăng xuất</button>
+        </form>
+    </div>
+</header>
+
+<section class="agent-stats">
+    <div class="stat-card">
+        <div class="label">Đang chờ tiếp nhận</div>
+        <div id="statWaiting" class="value" style="color:var(--warning);">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Đang hỗ trợ</div>
+        <div id="statActive" class="value" style="color:var(--success);">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Đã đóng</div>
+        <div id="statClosed" class="value" style="color:#4b5563;">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Tổng phiên hỗ trợ</div>
+        <div id="statRooms" class="value" style="color:#7c3aed;">0</div>
+    </div>
+    <div class="stat-card">
+        <div class="label">Tổng tin nhắn</div>
+        <div id="statMessages" class="value" style="color:var(--primary);">0</div>
+    </div>
+</section>
+
+<main class="agent-layout">
+    <!-- Sidebar danh sách phiên chat -->
+    <aside class="card sidebar">
+        <div class="sidebar-controls">
+            <input id="searchInput" class="form-control" type="search" placeholder="Tìm tên khách, mã phiên, chủ đề...">
+            <div class="filter-tabs" id="filterTabs">
+                <button class="tab-btn active" data-filter="ALL" type="button">Tất cả</button>
+                <button class="tab-btn" data-filter="WAITING" type="button">Đang chờ</button>
+                <button class="tab-btn" data-filter="ACTIVE" type="button">Đang hỗ trợ</button>
+                <button class="tab-btn" data-filter="CLOSED" type="button">Đã đóng</button>
+            </div>
+        </div>
+        <div id="roomList" class="room-list"></div>
+    </aside>
+
+    <!-- Khung trò chuyện chính -->
+    <section class="card chat-panel">
+        <div id="emptyPanel" class="empty-state">
+            <h2 style="margin-bottom:6px;color:var(--text);">Chọn một phiên hỗ trợ để bắt đầu</h2>
+            <p style="font-size:13.5px;">Các yêu cầu mới từ khách hàng sẽ tự động hiển thị tại danh sách bên trái.</p>
+        </div>
+
+        <div id="activeChatPanel" class="hidden" style="display:flex;flex-direction:column;height:100%;">
+            <div class="chat-header">
+                <div class="chat-header-meta">
+                    <h2>
+                        <span id="activeCustomerName">-</span>
+                        <span id="activeStatusBadge" class="status-pill status-WAITING">Đang chờ</span>
+                    </h2>
+                    <small id="activeRoomMeta">-</small>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button id="claimBtn" class="btn btn-success btn-sm" type="button">Nhận hỗ trợ</button>
+                    <button id="closeRoomBtn" class="btn btn-danger btn-sm" type="button">Đóng phiên</button>
+                </div>
+            </div>
+
+            <div id="messagesArea" class="messages-area"></div>
+            <div id="typingIndicator" class="typing-bar"></div>
+            <div id="quickRepliesBar" class="quick-replies"></div>
+
+            <form id="messageForm" class="composer">
+                <input id="messageInput" class="form-control" type="text" placeholder="Nhập phản hồi cho khách hàng..." autocomplete="off" maxlength="2000">
+                <button id="sendBtn" class="btn btn-primary" type="submit">Gửi</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script src="/js/ws-common.js"></script>
+<script src="/js/agent.js"></script>
+</body>
+</html>

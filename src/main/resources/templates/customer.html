@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ trợ khách hàng</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <a href="/" style="display:flex;align-items:center;gap:10px;">
+            <span class="brand-icon">CD</span>
+            <span>Hỗ trợ khách hàng</span>
+        </a>
+    </div>
+    <div class="topbar-actions">
+        <span id="connBadge" class="conn-badge">
+            <span class="conn-dot"></span>
+            <span class="conn-text">Sẵn sàng</span>
+        </span>
+    </div>
+</header>
+
+<main class="customer-wrapper">
+    <!-- Form bắt đầu phiên hỗ trợ -->
+    <section id="prechatSection" class="card prechat-card">
+        <h1>Liên hệ hỗ trợ khách hàng</h1>
+        <p>Tạo yêu cầu mới hoặc nhập mã phiên để tiếp tục cuộc trò chuyện trước đó.</p>
+
+        <div class="mode-tabs" role="tablist">
+            <button id="tabNewChat" class="mode-tab active" type="button">Tạo yêu cầu mới</button>
+            <button id="tabResumeChat" class="mode-tab" type="button">Tiếp tục phiên cũ</button>
+        </div>
+
+        <div id="prechatError" class="alert-error hidden"></div>
+
+        <form id="startChatForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="customerName">Họ và tên *</label>
+                    <input id="customerName" class="form-control" type="text" required maxlength="100" placeholder="Ví dụ: Nguyễn Văn An">
+                </div>
+                <div class="form-group">
+                    <label for="customerEmail">Email liên hệ</label>
+                    <input id="customerEmail" class="form-control" type="email" maxlength="120" placeholder="an.nguyen@example.com">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="topic">Chủ đề cần hỗ trợ *</label>
+                <input id="topic" class="form-control" type="text" required maxlength="150" placeholder="Ví dụ: Kiểm tra đơn hàng, đổi trả, lỗi đăng nhập...">
+            </div>
+
+            <div class="form-group">
+                <label for="initialMessage">Nội dung cần hỗ trợ</label>
+                <textarea id="initialMessage" class="form-control" rows="3" maxlength="2000" placeholder="Mô tả ngắn gọn vấn đề bạn đang gặp phải..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="prechatFileInput">Ảnh / video minh chứng (không bắt buộc, tối đa 5 tệp, mỗi tệp ≤ 10 MB)</label>
+                <input id="prechatFileInput" class="form-control" type="file" accept="image/*,video/*" multiple>
+                <div id="prechatMediaPreview" class="prechat-media-preview hidden"></div>
+            </div>
+
+            <button id="startChatBtn" class="btn btn-primary" type="submit">Bắt đầu trò chuyện</button>
+        </form>
+
+        <form id="resumeChatForm" class="hidden">
+            <div class="form-group">
+                <label for="sessionCodeInput">Mã phiên hỗ trợ *</label>
+                <input id="sessionCodeInput" class="form-control" type="text" required maxlength="32" placeholder="Ví dụ: CS-DEMO01" style="text-transform:uppercase;">
+                <div class="form-hint">Mã phiên hiển thị ở đầu cuộc trò chuyện. Bạn có thể chọn nhanh từ lịch sử bên dưới.</div>
+            </div>
+            <button id="resumeChatBtn" class="btn btn-primary" type="submit">Mở lại cuộc trò chuyện</button>
+
+            <div id="recentSessionsSection" class="recent-sessions hidden">
+                <h3>Phiên gần đây của bạn</h3>
+                <div id="recentSessionsList" class="recent-session-list"></div>
+            </div>
+        </form>
+    </section>
+
+    <!-- Cửa sổ trò chuyện -->
+    <section id="chatSection" class="card chat-window hidden">
+        <div class="chat-header">
+            <div class="chat-header-meta">
+                <h2>
+                    <span id="roomTopic">Phiên hỗ trợ</span>
+                    <span id="roomStatusBadge" class="status-pill status-WAITING">Đang chờ</span>
+                </h2>
+                <small id="roomSubInfo">Mã phiên: -</small>
+                <button id="copyCodeBtn" class="copy-code-btn hidden" type="button">Sao chép mã</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button id="newSessionBtn" class="btn btn-primary btn-sm" type="button">Phiên mới</button>
+            </div>
+        </div>
+
+        <div id="messagesArea" class="messages-area"></div>
+        <div id="typingIndicator" class="typing-bar"></div>
+        <div id="composerPreview" class="attachment-preview hidden"></div>
+
+        <form id="messageForm" class="composer">
+            <input id="chatFileInput" type="file" accept="image/*,video/*" multiple class="hidden">
+            <button id="attachBtn" class="attach-btn" type="button" title="Đính kèm nhiều ảnh hoặc video (tối đa 5 tệp)">📎</button>
+            <input id="messageInput" class="form-control" type="text" placeholder="Nhập tin nhắn và nhấn Enter..." autocomplete="off" maxlength="2000">
+            <button id="sendBtn" class="btn btn-primary" type="submit">Gửi</button>
+        </form>
+    </section>
+</main>
+
+<script src="/js/ws-common.js"></script>
+<script src="/js/customer.js"></script>
+</body>
+</html>

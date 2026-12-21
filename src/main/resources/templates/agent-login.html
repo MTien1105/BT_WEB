@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập — Hỗ trợ khách hàng</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 410px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 34px 30px;
+            box-shadow: var(--shadow-md);
+        }
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .login-card h1 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .login-card p.subtitle {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<main class="login-wrapper">
+    <section class="login-card">
+        <div class="login-brand">
+            <span class="brand-icon">CD</span>
+            <span>Hỗ trợ khách hàng</span>
+        </div>
+
+        <h1>Đăng nhập nhân viên</h1>
+        <p class="subtitle">Cổng nội bộ dành riêng cho đội ngũ chăm sóc khách hàng.</p>
+
+        <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+        <form method="post" action="/agent/login">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input id="username" name="username" class="form-control" type="text" required autofocus
+                       th:value="${username}" placeholder="Nhập tên đăng nhập">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input id="password" name="password" class="form-control" type="password" required
+                       placeholder="Nhập mật khẩu">
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%;margin-top:6px;">Đăng nhập</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
